@@ -1,5 +1,8 @@
 # Chat with Websites 
 
+> [!NOTE]
+> **This project is archived.** It got a final update in December 2026 and is no longer maintained. The code stays here, read-only, for reference.
+
 This project is a **Chatbot** that lets users interact with the content of websites by embedding them into a **retriever-augmented generation (RAG) pipeline**. The app extracts content from a website, uses **Hugging Face embeddings** for vectorization, and **ChatGroq LLM** to generate conversational responses.
 
 The chatbot supports **context-aware responses** based on previous interactions, making it a useful tool for obtaining targeted information directly from websites.
