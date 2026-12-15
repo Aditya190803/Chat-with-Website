@@ -1,0 +1,33 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile
+        run: python -m compileall -q .
+      - name: Run the app once
+        env:
+          GOOGLE_API_KEY: dummy
+          GROQ_API_KEY: dummy
+        run: |
+          python - <<'PY'
+          import os
+          from streamlit.testing.v1 import AppTest
+          at = AppTest.from_file(os.path.abspath("app.py"), default_timeout=180)
+          for key in ("GOOGLE_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY"):
+              at.secrets[key] = "dummy"
+          at.run()
+          assert not at.exception, [e.message for e in at.exception]
+          PY

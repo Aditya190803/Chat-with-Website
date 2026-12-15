@@ -17,7 +17,7 @@ os.environ["STREAMLIT_WATCHER_TYPE"] = "none"
 os.environ["USER_AGENT"] = "ChatWithWebsiteBot/1.0"
 
 # ✅ Specify Groq model
-GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 # ✅ Cache the vector store to avoid recomputation
 @st.cache_resource(show_spinner=False)
